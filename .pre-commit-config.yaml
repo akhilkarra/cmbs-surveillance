@@ -28,19 +28,19 @@ repos:
 
   # Python: lint, format, lockfile in sync with pyproject.toml.
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.3
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.6
+    rev: 0.13.12
     hooks:
       - id: uv-lock
 
   # Spelling in code and docs (allowed domain words in _typos.toml).
   - repo: https://github.com/crate-ci/typos
-    rev: v1.51.1
+    rev: v1.53.0
     hooks:
       - id: typos
         # Report only: the hook's default --write-changes "corrects" domain terms and identifiers.
@@ -52,12 +52,12 @@ repos:
     hooks:
       - id: actionlint
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.31.1
+    rev: v1.33.1
     hooks:
       - id: zizmor
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.39.0
+    rev: 0.40.0
     hooks:
       - id: check-dependabot
   - repo: https://github.com/pre-commit-ci/pre-commit-ci-config
