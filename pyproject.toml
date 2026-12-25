@@ -105,7 +105,11 @@ do_not_mutate = [
 pytest_add_cli_args_test_selection = ["tests"]
 # Tests of the developer tools load them from tools/, the dashboard harness tests import the
 # scenario steps from features/, and the Lean tests read lean/ (its sources and decision table).
-also_copy = ["tools", "features", "lean"]
+# tests/test_openapi.py reads web/openapi.json through tools/export_openapi.py, which resolves
+# it relative to its own file, so web/ must be copied too or that test fails in mutants/.
+# tests/test_openapi_image.py reads Dockerfile, compose.yaml and .github/dependabot.yml the
+# same way, so those are copied too.
+also_copy = ["tools", "features", "lean", "web", "Dockerfile", "compose.yaml", ".github"]
 # Fork each mutant from a clean server process, not from mutmut's main process: the main
 # process has run the suite, which starts Polars' thread pool, and a child forked from it
 # hangs on its first Polars query (Pandera checks run one), so every such mutant timed out.
